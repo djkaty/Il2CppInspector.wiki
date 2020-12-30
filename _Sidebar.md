@@ -2,7 +2,7 @@
 
 Plugin Development
 
-* [Getting Started](Plugins:-Getting-Started)
+* [Getting Started](Plugins&#x3A;-Getting-Started)
 
 ### Tutorials & Guides
 
