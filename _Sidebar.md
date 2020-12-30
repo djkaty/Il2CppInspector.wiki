@@ -1,3 +1,9 @@
+[IL2CPPINSPECTOR WIKI](https://github.com/djkaty/Il2CppInspector/wiki)
+
+Plugin Development
+
+
+
 ### Tutorials & Guides
 
 [IL2CPP Articles on Katy's blog](https://katyscode.wordpress.com/tag/il2cpp/)
