@@ -1,4 +1,4 @@
-[IL2CPPINSPECTOR WIKI]()
+[IL2CPPINSPECTOR WIKI](https://github.com/djkaty/Il2CppInspector/wiki/)
 
 Plugin Development
 
