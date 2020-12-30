@@ -1,8 +1,8 @@
-[IL2CPPINSPECTOR WIKI](..)
+[IL2CPPINSPECTOR WIKI]()
 
 Plugin Development
 
-* [Getting Started](../Plugin-Development)
+* [Getting Started](Plugins-Getting-Started)
 
 ### Tutorials & Guides
 
