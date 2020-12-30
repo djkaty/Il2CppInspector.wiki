@@ -1,8 +1,8 @@
-[IL2CPPINSPECTOR WIKI](https://github.com/djkaty/Il2CppInspector/wiki)
+[IL2CPPINSPECTOR WIKI](..)
 
 Plugin Development
 
-
+* [Getting Started](../Plugin-Development)
 
 ### Tutorials & Guides
 
