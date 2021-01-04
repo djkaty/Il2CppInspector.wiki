@@ -3,6 +3,7 @@
 Plugin Development
 
 * [Getting Started](Plugins%3A-Getting-Started)
+* [Creating a basic plugin](Plugins%3A-Creating-a-basic-plugin)
 * [Load Pipeline](Plugins%3A-Load-Pipeline)
 
 ### Tutorials & Guides
