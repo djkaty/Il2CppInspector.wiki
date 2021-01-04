@@ -12,11 +12,11 @@ Note that this is different from throwing an exception. For example, if you atte
 
 ### IsDataModified
 
-If your plugin modifies the provided in-memory data structures, ie. arrays, objects or structs used by Il2CppInspector, set `IsDataModified`. Do not set this if you modify the raw streams representing the loaded files without modifying the already-loaded data structures, or if you only query the data (read-only operations) or create new, separate data in your plugin not used by Il2CppInspector directly.
+If your plugin modifies the provided in-memory data structures, ie. arrays, objects or structs used by Il2CppInspector, set `IsDataModified`. Do not set this if you only modify the raw streams representing the loaded files without modifying the already-loaded data structures, or if you only query the data (read-only operations) or create new, separate data in your plugin not used by Il2CppInspector directly.
 
 ### IsStreamModified
 
-If your plugin modifies the underlying stream for the IL2CPP metadata or binary, set `IsStreamModified`. Do not set this if you only read data from the underlying streams. Enabling this option will also enable the button to save the modified file in the Il2CppInspector GUI.
+If your plugin modifies the underlying stream for the IL2CPP metadata or binary, set `IsStreamModified`. Do not set this if you only modified the in-memory data structures used by Il2CppInspector, or if you only read data from the underlying streams. Enabling this option will also enable the button to save the modified file in the Il2CppInspector GUI.
 
 ### FullyProcessed
 
