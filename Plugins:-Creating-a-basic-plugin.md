@@ -94,7 +94,7 @@ For numbers, set `Style = PluginOptionNumberStyle.Hex` to force a number to be e
 
 For choices, set `Style = PluginOptionChoiceStyle.List` to change the GUI display from a drop-down box to a list of radio buttons.
 
-For file paths, the `MustExist`, `MustNotExist` and `IsFolder` properties can be used to enforce the corresponding validation.
+For file paths, the `MustExist`, `MustNotExist`, `IsFolder` and `AllowedExtensions` properties can be used to enforce the corresponding validation.
 
 ### Validation
 
