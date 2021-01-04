@@ -16,7 +16,7 @@ This has two main consequences:
 
 #### 1. Never prevent execution of later plugins unless absolutely necessary
 
-The `IPluginEventInfo` member passed to each hook has a `FullyProcessed` member flag which can be set to `true` to prevent any further plugins from executing on the current hook. **Never** set this - even if your workload completes successfully - unless allowing additional plugins to perform processing would cause a crash due to the way you have modified the data.
+The `PluginEventInfo` member passed to each hook has a `FullyProcessed` member flag which can be set to `true` to prevent any further plugins from executing on the current hook. **Never** set this - even if your workload completes successfully - unless allowing additional plugins to perform processing would cause a crash due to the way you have modified the data.
 
 #### 2. Only take workloads that your plugin is designed to process
 
