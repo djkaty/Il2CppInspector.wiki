@@ -50,3 +50,72 @@ public class MyPlugin : IPlugin, ILoadPipeline
   }
 }
 ```
+
+### Multi-threading
+
+Il2CppInspector will not call plugin hooks from multiple threads. Plugin code does not need to be thread-safe.
+
+### Loading multiple IL2CPP applications and reentrancy
+
+You may wish to load another IL2CPP application in a hook if you are performing a comparison, merge or other operation that requires multiple IL2CPP applications to be loaded into memory at the same time. You can do this as follows:
+
+```cs
+var services = PluginServices.For(this);
+
+// Load second IL2CPP application
+var secondApp = Il2CppInspector.Il2CppInspector.LoadFromFile("some-app/libil2cpp.so", "some-app/global-metadata.dat", statusCallback: services.StatusUpdate)[0];
+
+// Create a type model from it if desired
+var secondTypeModel = new TypeModel(secondApp);
+```
+
+When you do this, any `ILoadPipeline` hooks you implemented will be called again for the second application. To prevent infinite recursion, Il2CppInspector tracks the call stack for each plugin and will not call a hook that is already running.
+
+Sometimes, you may want the hook from which you are loading another IL2CPP application to be called regardless. To enable this, add `ReentrantAttribute` to the hook method, eg:
+
+```cs
+[Reentrant]
+public void PostProcessTypeModel(TypeModel model, PluginPostProcessTypeModelEventInfo info) {
+  // perform additional load
+}
+```
+
+Hooks that have `ReentrantAttribute` will be called by Il2CppInspector even if they are already executing in the call stack.
+
+### Tracking the primary IL2CPP application
+
+If you are using `ILoadPipeline` hooks and loading multiple IL2CPP applications, you must track the primary application loaded by the user to avoid making accidental changes to additional applications you load. You can do this by creating a boolean flag as a private field and checking it on subsequent loads as follows:
+
+```cs
+public bool isPrimaryLoaded;
+
+// In this example we assume this is the first ILoadPipeline hook we implement
+public void PreProcessImage(BinaryObjectStream stream, PluginPreProcessImageEventInfo info) {
+  // Don't do anything to a second or subsequent loading IL2CPP application - only the first
+  if (isPrimaryLoaded)
+    return;
+}
+
+public void PostProcessImage<T>(FileFormatStream<T> stream, PluginPostProcessImageEventInfo info) {
+  // Continue to ignore subsequent loads in every hook used
+  if (isPrimaryLoaded)
+    return;
+}
+
+// In this example, this is the hook in which the second application is loaded
+public void PostProcessBinary(Il2CppBinary binary, PluginPostProcessBinaryEventInfo info) {
+  if (isPrimaryLoaded)
+    return;
+
+  isPrimaryLoaded = true;
+
+  // isPrimaryLoaded is set, so all the previous hooks will be ignored when this loads
+  var secondApp = Il2CppInspector.Il2CppInspector.LoadFromFile("some-app/libil2cpp.so", "some-app/global-metadata.dat")[0];
+  var secondModel = new TypeModel(secondApp);
+
+  // Since plugins persist over the lifetime of Il2CppInspector, you MUST set this to false
+  // to enable a new primary application to be loaded in case the GUI or 3rd party application
+  // loads another IL2CPP application in the same session
+  isPrimaryLoaded = false;
+}
+```
