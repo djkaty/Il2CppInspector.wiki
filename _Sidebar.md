@@ -8,7 +8,12 @@ Plugin Development
 
 ### Tutorials & Guides
 
+[Example plugins](https://github.com/djkaty/Il2CppInspectorPlugins/tree/master/Examples)
+
+[Il2CppInspectorPlugins repository](https://github.com/djkaty/Il2CppInspectorPlugins)
+
 [IL2CPP Articles on Katy's blog](https://katyscode.wordpress.com/tag/il2cpp/)
+
 
 ### Support
 
