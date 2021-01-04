@@ -5,6 +5,7 @@ Plugin Development
 * [Getting Started](Plugins%3A-Getting-Started)
 * [Creating a basic plugin](Plugins%3A-Creating-a-basic-plugin)
 * [Load Pipeline](Plugins%3A-Load-Pipeline)
+* [Reporting call results](Plugins%3A-Reporting-call-results)
 * [Plugin services](Plugins%3A-Plugin-services)
 * [Design considerations for plugins](Plugins%3A-Design-considerations-for-plugins)
 
