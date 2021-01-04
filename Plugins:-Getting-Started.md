@@ -56,4 +56,20 @@ Il2CppInspector may throw exceptions in the normal course of execution. These ex
 
 ![image](https://user-images.githubusercontent.com/4500319/103580260-2ecdac00-4eda-11eb-959b-550e98fdfff6.png)
 
+## Implementation
+
+Add the following using statements to the top of your code:
+
+```cs
+using Il2CppInspector;
+using Il2CppInspector.PluginAPI;
+using Il2CppInspector.PluginAPI.V100;
+using NoisyCowStudios.Bin2Object; // if using BinaryObjectStream
+```
+
+Plugins are created by implementing .NET interfaces. All items are optional and the default is to do nothing.
+
+The current API version is `V100`. Items will be added to this API over time. If we make breaking changes to the API, the version number will be advanced by 1.
+
 See the other articles in this section for more details on how to write plugins.
+
