@@ -1,4 +1,8 @@
-## Best practices for plugins
+## Design considerations for plugins
+
+### One plugin is one instance
+
+Your plugin is loaded once when Il2CppInspector initializes, but standalone applications can create multiple instances of Il2CppInspector with multiple sets of plugins. Therefore you cannot assume there will only ever be one instance of your plugin at any one time. For this reason, do not use static constructors or members in your plugin except for `const` literals. Also avoid using the [singleton pattern](https://refactoring.guru/design-patterns/singleton/csharp/example#:~:text=Singleton%20is%20a%20creational%20design,and%20cons%20as%20global%20variables.). 
 
 ### Throw exceptions on failure
 
