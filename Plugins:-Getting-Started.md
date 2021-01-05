@@ -7,11 +7,11 @@ Plugins allow you to extend the functionality of Il2CppInspector. For example, y
 - modify any types, methods or data in an application
 - create new kinds of outputs
 
-Plugins provide the same APIs as when creating standalone applications using Il2CppInspector as a type library (see (this example)[https://katyscode.wordpress.com/2020/08/10/practical-il2cpp-protobuf/] for details), while also allowing you to inject code into Il2CppInspector's workflow for end users using the CLI or GUI.
+Plugins provide the same APIs as when creating standalone applications using Il2CppInspector as a type library (see [this example](https://katyscode.wordpress.com/2020/08/10/practical-il2cpp-protobuf/) for details), while also allowing you to inject code into Il2CppInspector's workflow for end users using the CLI or GUI.
 
 With plugins, you can provide a DLL which will be loaded by Il2CppInspector at runtime, avoiding the need to fork the repo or recompile Il2CppInspector itself.
 
-Il2CppInspector maintains a (global plugin repository)[https://github.com/djkaty/Il2CppInspectorPlugins] to which you can contribute new plugins or update existing ones. If you submit plugins, they will be included in each bundled release of Il2CppInspector for everyone to use automatically. See the README.md file for that repo for plugin submission guidelines.
+Il2CppInspector maintains a [global plugin repository](https://github.com/djkaty/Il2CppInspectorPlugins) to which you can contribute new plugins or update existing ones. If you submit plugins, they will be included in each bundled release of Il2CppInspector for everyone to use automatically. See the README.md file for that repo for plugin submission guidelines.
 
 ## Build environment setup
 
@@ -27,7 +27,7 @@ Create a new `.NET Core Class Library` project as a new folder within one of the
 
 (Item 1 shows the categories, Item 2 is your plugin project, Item 3 shows the solution and project files in the same folder)
 
-You will need to add a dependency to Il2CppInspector, either by installing the (NoisyCowStudios.Il2CppInspector nuget package)[https://www.nuget.org/packages/NoisyCowStudios.Il2CppInspector/] or by cloning the (Il2CppInspector repository)[https://github.com/djkaty/Il2CppInspector] and adding a project reference to `Il2CppInspector.Common.dll`.
+You will need to add a dependency to Il2CppInspector, either by installing the [NoisyCowStudios.Il2CppInspector nuget package](https://www.nuget.org/packages/NoisyCowStudios.Il2CppInspector/) or by cloning the [Il2CppInspector repository](https://github.com/djkaty/Il2CppInspector) and adding a project reference to `Il2CppInspector.Common.dll`.
 
 For some workloads, you will also need to add a reference to `NoisyCowStudios.Bin2Object` which provides file manipulation convenience functions.
 
